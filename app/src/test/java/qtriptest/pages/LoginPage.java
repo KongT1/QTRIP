@@ -49,5 +49,6 @@ public class LoginPage {
         enterText(emailToLoginTextBox,username);
         enterText(passwordToLoginTextBox,password);
         clickOnElement(loginButton);
+        pause(3000);
     }
 }

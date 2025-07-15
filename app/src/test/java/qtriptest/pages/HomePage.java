@@ -30,6 +30,9 @@ public class HomePage {
     @FindBy(css="#results")
     private WebElement searchResultText;
 
+    @FindBy(xpath="//a[normalize-space(text())='Login Here']")
+    private WebElement loginButton;
+
     public boolean isRegiterButtonVisible(){
         pause(5000);
 
@@ -48,17 +51,25 @@ public class HomePage {
     public void logoutUser(){
         clickOnElement(logoutButton);
     }
+    public void loginUser(){
+        //pause(1000);
+        clickOnElement(loginButton);
+    }
 
-    public String searchCityAndGetResult(String cityToSearch){
-        
+    public boolean searchCityAndGetResult(String cityToSearch){
+        //driver.navigate().refresh();
+        pause(3000);
         searchTextBox.click();
         searchTextBox.clear();
         searchTextBox.sendKeys(cityToSearch);
-        pause(200);
-        return searchResultText.getText().toLowerCase();
+        pause(4000);
+        return searchResultText.getText().toLowerCase().equalsIgnoreCase("No City found") 
+                || searchResultText.getText().toLowerCase().equalsIgnoreCase(cityToSearch) ;
+        
     }
 
     public void selectCityAndNavigate(){
+
         searchResultText.click();
     }
 
