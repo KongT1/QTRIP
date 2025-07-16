@@ -32,7 +32,7 @@ public class testCase_04 {
     SoftAssert softAssert;
     HomePage homePage;
 
-    @BeforeClass
+    @BeforeClass(alwaysRun = true)
     public void config() throws MalformedURLException{
 
         // ChromeOptions cOptions=new ChromeOptions();

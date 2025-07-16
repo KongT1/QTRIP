@@ -24,7 +24,7 @@ public class testCase_01 {
     LoginPage loginPage;
     SoftAssert softAssert;
     
-    @BeforeClass
+    @BeforeClass(alwaysRun = true)
     public void config() throws MalformedURLException{
 
         // ChromeOptions cOptions=new ChromeOptions();

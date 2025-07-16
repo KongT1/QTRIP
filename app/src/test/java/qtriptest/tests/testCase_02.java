@@ -25,7 +25,7 @@ public class testCase_02 {
     AdventurePage adventurePage;
     SoftAssert softAssert;
     
-    @BeforeClass
+    @BeforeClass(alwaysRun = true)
     public void config() throws MalformedURLException{
 
         // ChromeOptions cOptions=new ChromeOptions();
