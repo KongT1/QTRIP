@@ -7,6 +7,8 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.pagefactory.AjaxElementLocatorFactory;
 import static qtriptest.utils.SeleniumUtils.*;
+import java.io.IOException;
+import static qtriptest.SeleniumWrapper.*;
 
 public class HomePage {
 
@@ -52,25 +54,29 @@ public class HomePage {
         clickOnElement(logoutButton);
     }
     public void loginUser(){
-        //pause(1000);
+        pause(1000);
         clickOnElement(loginButton);
+        
     }
 
-    public boolean searchCityAndGetResult(String cityToSearch){
+    public boolean searchCityAndGetResult(String cityToSearch) throws IOException{
         //driver.navigate().refresh();
         pause(3000);
         searchTextBox.click();
+        //click(searchTextBox, driver);
         searchTextBox.clear();
         searchTextBox.sendKeys(cityToSearch);
+        //sendKeys(searchTextBox,cityToSearch);
         pause(4000);
         return searchResultText.getText().toLowerCase().equalsIgnoreCase("No City found") 
                 || searchResultText.getText().toLowerCase().equalsIgnoreCase(cityToSearch) ;
         
     }
 
-    public void selectCityAndNavigate(){
+    public void selectCityAndNavigate() throws IOException{
 
         searchResultText.click();
+        //click(searchResultText, driver);
     }
 
     

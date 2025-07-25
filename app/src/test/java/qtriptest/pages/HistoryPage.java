@@ -1,6 +1,7 @@
 
 package qtriptest.pages;
 
+import java.io.IOException;
 import java.util.List;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -11,6 +12,7 @@ import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.pagefactory.AjaxElementLocatorFactory;
 import org.openqa.selenium.support.ui.Select;
 import static qtriptest.utils.SeleniumUtils.*;
+import static qtriptest.SeleniumWrapper.*;
 
 
 public class HistoryPage {
@@ -32,14 +34,17 @@ public class HistoryPage {
     @FindBy(xpath="//*[@id='no-reservation-banner']/a")
     private WebElement homeLink;
 
-    public boolean trackIdAndCancel(){
+    public boolean trackIdAndCancel() throws Exception{
         pause(2000);
 
         for(WebElement eachRecord:reservationTableRecord){
             transactionId=eachRecord.findElement(By.cssSelector("th")).getText().trim();
+           // transactionId=findElementWithRetry(eachRecord,By.cssSelector("th"),3).getText().trim();
             System.out.println("Transaction ID is:"+transactionId);
 
             eachRecord.findElement(By.cssSelector(".cancel-button")).click();
+            //click(eachRecord.findElement(By.cssSelector(".cancel-button")), driver);
+            //click(findElementWithRetry(eachRecord,By.cssSelector(".cancel-button"),3),driver);
             pause(3000);
 
             
@@ -49,6 +54,7 @@ public class HistoryPage {
         waitForElementVisibility(driver,noReservationBanner);
         boolean status= noReservationBanner.isDisplayed();
         homeLink.click();
+        //click(homeLink, driver);
         return status;
 
     }

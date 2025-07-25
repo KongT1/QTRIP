@@ -7,21 +7,22 @@ import org.openqa.selenium.remote.RemoteWebDriver;
 
 public class DriverSingleton {
 
-    private static ThreadLocal<RemoteWebDriver> driverThreadLocal = new ThreadLocal<>();
+    // private static ThreadLocal<RemoteWebDriver> driverThreadLocal = new ThreadLocal<>();
 
+    static RemoteWebDriver chromeDriver;
     private DriverSingleton(){}
 
 
     public static RemoteWebDriver getDriver(String browser) throws MalformedURLException{
         
-        if(driverThreadLocal.get() == null){
+        if(chromeDriver== null){
             switch(browser){
                 case "chrome":
                     ChromeOptions cOptions = new ChromeOptions();
                     cOptions.addArguments("--no-sandbox");
                     cOptions.addArguments("--disable-gpu");
-                    RemoteWebDriver chromeDriver = new RemoteWebDriver(new URL("http://localhost:8082/wd/hub"), cOptions);
-                    driverThreadLocal.set(chromeDriver);
+                     chromeDriver = new RemoteWebDriver(new URL("http://localhost:8082/wd/hub"), cOptions);
+                    // driverThreadLocal.set(chromeDriver);
                     break;
 
 
@@ -30,15 +31,15 @@ public class DriverSingleton {
                     fOptions.addArguments("--no-sandbox");
                     fOptions.addArguments("--disable-gpu");
                     RemoteWebDriver ffDriver = new RemoteWebDriver(new URL("http://localhost:8082/wd/hub"), fOptions);
-                    driverThreadLocal.set(ffDriver);
+                    // driverThreadLocal.set(ffDriver);
                     break;
             }
 
-            driverThreadLocal.get().manage().window().maximize();
-            driverThreadLocal.get().manage().deleteAllCookies();
+            chromeDriver.manage().window().maximize();
+            chromeDriver.manage().deleteAllCookies();
            
         }
-
-        return driverThreadLocal.get();
+        return chromeDriver;
+        // return driverThreadLocal.get();
     }
 }

@@ -18,7 +18,7 @@ import org.testng.asserts.SoftAssert;
 
 
 
-public class testCase_02 {
+public class testCase_02 extends BaseTest {
 
     RemoteWebDriver driver;
     HomePage homePage;
@@ -34,9 +34,11 @@ public class testCase_02 {
         // driver=new RemoteWebDriver(new URL("http://localhost:8082/wd/hub"),cOptions);
         // driver.manage().window().maximize();
         // driver.manage().deleteAllCookies();
-         driver=DriverSingleton.getDriver("chrome");
+        //  driver=DriverSingleton.getDriver("chrome");
 
-        driver.get("https://qtripdynamic-qa-frontend.vercel.app/");
+        // driver.get("https://qtripdynamic-qa-frontend.vercel.app/");
+
+        driver=BaseTest.driver;
 
         homePage=new HomePage(driver);
         adventurePage=new AdventurePage(driver);
@@ -46,7 +48,7 @@ public class testCase_02 {
 }
 
 @Test(dataProvider="Data-Provider",dataProviderClass = DP.class,priority = 2,groups = { "Search and Filter flow" })
-public void TestCase02(String city,String category,String duration, String filtervalue,String unfilterValue ) throws InterruptedException{
+public void TestCase02(String city,String category,String duration, String filtervalue,String unfilterValue ) throws InterruptedException, IOException{
     softAssert=new SoftAssert();
 
     softAssert.assertTrue(homePage.searchCityAndGetResult("noSuchCity"),"No match found mssg not shown"); 

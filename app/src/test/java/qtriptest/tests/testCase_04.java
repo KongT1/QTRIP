@@ -21,7 +21,7 @@ import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
-public class testCase_04 {
+public class testCase_04 extends BaseTest {
 
     RemoteWebDriver driver;
     LoginPage loginPage;
@@ -42,9 +42,11 @@ public class testCase_04 {
         // driver.manage().window().maximize();
         // driver.manage().deleteAllCookies();
 
-        driver=DriverSingleton.getDriver("chrome");
+        // driver=DriverSingleton.getDriver("chrome");
+        // driver.get("https://qtripdynamic-qa-frontend.vercel.app/");
 
-        driver.get("https://qtripdynamic-qa-frontend.vercel.app/");
+        driver=BaseTest.driver;
+        
 
         homePage=new HomePage(driver);
         adventurePage=new AdventurePage(driver);
@@ -55,7 +57,7 @@ public class testCase_04 {
     }
 
     @Test(dataProvider="Data-Provider",dataProviderClass = DP.class,priority = 4,groups = { "Reliability Flow" })
-    public void TestCase04(String username,String password,String dataset1,String dataset2,String dataset3) throws InterruptedException{
+    public void TestCase04(String username,String password,String dataset1,String dataset2,String dataset3) throws Exception{
         softAssert=new SoftAssert();
         List<String> data=Arrays.asList(dataset1,dataset2,dataset3);
         List<String>city=new ArrayList<>();

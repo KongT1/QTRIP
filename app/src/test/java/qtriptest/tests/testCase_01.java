@@ -16,7 +16,7 @@ import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
 
-public class testCase_01 {
+public class testCase_01 extends BaseTest {
 
     RemoteWebDriver driver;
     HomePage homePage;
@@ -34,9 +34,10 @@ public class testCase_01 {
         // driver.manage().window().maximize();
         // driver.manage().deleteAllCookies();
 
-        driver=DriverSingleton.getDriver("chrome");
+        // driver=DriverSingleton.getDriver("chrome");
 
-        driver.get("https://qtripdynamic-qa-frontend.vercel.app/");
+        // driver.get("https://qtripdynamic-qa-frontend.vercel.app/");
+        driver=BaseTest.driver;
 
         homePage=new HomePage(driver);
         registerPage=new RegisterPage(driver);

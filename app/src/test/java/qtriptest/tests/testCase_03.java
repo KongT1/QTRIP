@@ -19,7 +19,7 @@ import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
 
-public class testCase_03 {
+public class testCase_03 extends BaseTest {
 
     RemoteWebDriver driver;
     LoginPage loginPage;
@@ -40,9 +40,10 @@ public class testCase_03 {
         // driver.manage().window().maximize();
         // driver.manage().deleteAllCookies();
 
-        driver=DriverSingleton.getDriver("chrome");
+        // driver=DriverSingleton.getDriver("chrome");
 
-        driver.get("https://qtripdynamic-qa-frontend.vercel.app/");
+        // driver.get("https://qtripdynamic-qa-frontend.vercel.app/");
+        driver=BaseTest.driver;
 
         homePage=new HomePage(driver);
         adventurePage=new AdventurePage(driver);
@@ -53,7 +54,7 @@ public class testCase_03 {
     }
 
     @Test(dataProvider="Data-Provider",dataProviderClass = DP.class,priority =3,groups = { "Booking and Cancellation Flow" })
-    public void TestCase03(String username,String password,String city,String adventure,String name,String date,String count) throws InterruptedException{
+    public void TestCase03(String username,String password,String city,String adventure,String name,String date,String count) throws Exception{
         softAssert=new SoftAssert();  
         homePage.loginUser();
         loginPage.performLogin(username, password,false);

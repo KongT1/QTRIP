@@ -1,5 +1,6 @@
 package qtriptest.pages;
 
+import java.io.IOException;
 import java.util.List;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
@@ -11,6 +12,7 @@ import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.pagefactory.AjaxElementLocatorFactory;
 import org.openqa.selenium.support.ui.Select;
 import static qtriptest.utils.SeleniumUtils.*;
+import static qtriptest.SeleniumWrapper.*;
 
 public class AdventurePage {
 
@@ -40,7 +42,7 @@ public class AdventurePage {
     @FindBy(css="#search-adventures")
     private WebElement adventureInput;
 
-    @FindBy(xpath="//div[@class='activity-card']")
+    @FindBy(xpath="//div[@class='activity-card']/..")
     private List<WebElement> activity;
 
 
@@ -50,8 +52,9 @@ public class AdventurePage {
 
     }
 
-    public void home(){
+    public void home() throws IOException{
         home.click();
+       // click(home, driver);
         pause(2000);
     }
 
@@ -99,11 +102,12 @@ public class AdventurePage {
 
     }
 
-    public int getResultCount(boolean clear){
+    public int getResultCount(boolean clear) throws IOException{
         int count=0;
         if(clear){
         for(WebElement c:clearButton){
             c.click();
+            //click(c, driver);
             pause(1000);
         }    
         for(WebElement elt:elts){
@@ -118,12 +122,15 @@ public class AdventurePage {
         return count;
     }
 
-    public void selectAdventure(String adventure){
+    public void selectAdventure(String adventure) throws Exception{
         adventureInput.sendKeys(adventure+ Keys.ENTER);
+        //sendKeys(adventureInput,adventure+ Keys.ENTER);
         for(WebElement elt:activity){
             String str=elt.findElement(By.xpath(".//h5")).getText().trim();
+           //String str=findElementWithRetry(elt,By.xpath(".//h5"),3).getText().trim();
             if(adventure.equalsIgnoreCase(str)){
-                elt.click();
+               elt.click();
+                // click(elt, driver);
                 break;
             }
         }

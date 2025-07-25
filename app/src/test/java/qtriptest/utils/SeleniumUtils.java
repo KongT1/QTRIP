@@ -11,6 +11,7 @@ import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import static qtriptest.SeleniumWrapper.*;
 
 
 public class SeleniumUtils {
@@ -20,6 +21,7 @@ public class SeleniumUtils {
 
     public static void clickOnElement(WebElement elementToClick){
         elementToClick.click();
+        //click(elementToClick, driver);
     }
 
     public static void enterText(WebElement element, String text){

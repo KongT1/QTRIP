@@ -1,5 +1,6 @@
 package qtriptest.pages;
 
+import java.io.IOException;
 import java.util.List;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -10,6 +11,7 @@ import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.pagefactory.AjaxElementLocatorFactory;
 import org.openqa.selenium.support.ui.Select;
 import static qtriptest.utils.SeleniumUtils.*;
+import static qtriptest.SeleniumWrapper.*;
 
 public class AdventureDetailsPage {
 
@@ -46,6 +48,7 @@ public class AdventureDetailsPage {
     
     public boolean reservationCostCalc(int headcount){
        personCountTextBox.sendKeys(String.valueOf(headcount)); 
+       //sendKeys(personCountTextBox,String.valueOf(headcount));
        int perPersonCost=Integer.parseInt(reservationPersonCost.getText().trim().replace("₹","").split(" per head")[0]);
         int totalCost=Integer.parseInt(reservationCost.getText().trim().replaceAll("₹",""));
 
@@ -53,18 +56,21 @@ public class AdventureDetailsPage {
     }
 
    
-    public void navReservation(){
+    public void navReservation() throws IOException{
         reseravtionNav.click();
+        //click(reseravtionNav, driver);
         
     }
-    public void navHome(){
+    public void navHome() throws IOException{
         pause(3000);
         homeButton.click();
+        //click(homeButton, driver);
+
         pause(3000);
         
     }
 
-    public void bookAdventure(String name,String date,String count){
+    public void bookAdventure(String name,String date,String count) throws IOException{
        
         enterText(bookingNameTextBox,name);
         enterText(bookingDateTextBox,date);
@@ -76,6 +82,7 @@ public class AdventureDetailsPage {
         // personCountTextBox.click();
         // personCountTextBox.sendKeys(count);
         reserveButton.click();
+        ///click(reserveButton, driver);
         pause(3000);
     }
     public boolean isBookingSuccessful(){

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extentreports>
+    <configuration>
+        <!-- Title of the document -->
+        <documentTitle>QTrip Regression Suite</documentTitle>
+
+        <!-- Protocol for script and stylesheets -->
+        <protocol>http</protocol>
+
+        <!-- Document encoding -->
+        <encoding>UTF-8</encoding>
+
+        <!-- Report theme: standard or dark -->
+        <theme>standard</theme>
+
+        <!-- Report name displayed at the top navigation bar -->
+        <reportName>Regression test for QTrip</reportName>
+
+        <!-- Location of charts in the test view: top or bottom -->
+        <testViewChartLocation>bottom</testViewChartLocation>
+    </configuration>
+</extentreports>
